@@ -1,0 +1,28 @@
+{
+  // See roadmap/docs/project-setup.md#typescript-tsconfigjson
+  "compilerOptions": {
+    // Node 24 supports all of ES2024, so no down-levelling is needed.
+    "target": "ES2024",
+    "lib": ["ES2024"],
+
+    // Real Node ESM: local imports need the `.js` extension, like Node expects at runtime.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // Only load Node's global types (process, Buffer, ...), not every @types package.
+    "types": ["node"],
+
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true,
+
+    "strict": true,
+    // Type-only imports must use `import type`, and are removed from the output.
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Don't type-check library .d.ts files: faster, and their errors aren't ours to fix.
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,45 @@
+# See roadmap/docs/ci.md
+name: CI
+
+on:
+  # Every pull request into main is checked before it can be merged.
+  pull_request:
+    branches: [main]
+  # Merges into main are checked too, so main's own status is always visible.
+  push:
+    branches: [main]
+
+# The workflow only reads the code; it never needs to write to the repo.
+permissions:
+  contents: read
+
+# A new push to the same branch or PR cancels the run that is now out of date.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node from .nvmrc
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # `npm ci` installs exactly what package-lock.json lists, and fails if it is out of sync with package.json.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and lint
+        run: npm run check
+
+      - name: Build
+        run: npm run build
