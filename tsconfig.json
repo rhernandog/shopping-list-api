@@ -1,4 +1,5 @@
 {
+  // Used by the editor, ESLint and `npm run typecheck`. The build uses tsconfig.build.json.
   // See roadmap/docs/project-setup.md#typescript-tsconfigjson
   "compilerOptions": {
     // Node 24 supports all of ES2024, so no down-levelling is needed.
@@ -12,9 +13,8 @@
     // Only load Node's global types (process, Buffer, ...), not every @types package.
     "types": ["node"],
 
-    "rootDir": "src",
-    "outDir": "dist",
-    "sourceMap": true,
+    // This config only checks types; tsconfig.build.json writes the JS.
+    "noEmit": true,
 
     "strict": true,
     // Type-only imports must use `import type`, and are removed from the output.
@@ -24,5 +24,5 @@
     // Don't type-check library .d.ts files: faster, and their errors aren't ours to fix.
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src", "tests"]
 }

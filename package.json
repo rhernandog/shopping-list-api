@@ -5,12 +5,13 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch ./src/index.ts",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "eslint . --fix",
     "check": "npm run typecheck && npm run lint",
-    "build": "tsc"
+    "build": "tsc -p tsconfig.build.json",
+    "test:watch": "vitest"
   },
   "keywords": [],
   "author": "",
@@ -28,6 +29,7 @@
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "supertest": "^7.3.2",

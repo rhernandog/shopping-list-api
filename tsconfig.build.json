@@ -1,0 +1,12 @@
+{
+  // Used by `npm run build`: same rules as tsconfig.json, but it only compiles src/, so tests never reach dist/.
+  // See roadmap/docs/project-setup.md#typescript-tsconfigjson
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true
+  },
+  "include": ["src"]
+}
