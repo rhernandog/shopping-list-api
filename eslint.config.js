@@ -28,6 +28,12 @@ export default defineConfig(
         "error",
         { fixStyle: "inline-type-imports" },
       ],
+      // A parameter starting with `_` is unused on purpose. Express error handlers need all 4 parameters,
+      // even when `next` isn't used. See roadmap/docs/error-handling.md#the-parameters
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_" },
+      ],
       // Coding standards: exported functions have explicit return types.
       "@typescript-eslint/explicit-module-boundary-types": "error",
       // Numbers in template strings (`port ${port}`) are safe and common; other types still need converting.
