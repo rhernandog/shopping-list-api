@@ -1,0 +1,20 @@
+# PostgreSQL for local development: `docker compose up -d`
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: shopping_list_app
+      # Only for local development: the port below can't be reached from other machines.
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: shopping_list_dev
+    ports:
+      # 5433 on this machine, so it doesn't conflict with an installed PostgreSQL on 5432.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Keeps the data when the container is deleted.
+      - db-data:/var/lib/postgresql
+      # The image runs the files in this folder once, when the volume is still empty.
+      - ./docker/create-test-db.sql:/docker-entrypoint-initdb.d/create-test-db.sql:ro
+
+volumes:
+  db-data:
