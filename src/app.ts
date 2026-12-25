@@ -2,6 +2,7 @@ import express, { type Express, type Request, type Response } from "express";
 import { errorHandler } from "./middleware/error-middleware.js";
 import { notFoundHandler } from "./middleware/not-found-middleware.js";
 import { healthRouter } from "./modules/health/health-routes.js";
+import { userRouter } from "./modules/users/user-routes.js";
 
 /**
  * The Express app. This file only wires things together: global middleware,
@@ -18,6 +19,7 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/health", healthRouter);
+app.use("/users", userRouter);
 
 // 404: registered after every route, so it only runs when none of them matched the request.
 // See roadmap/docs/error-handling.md#the-404-handler
