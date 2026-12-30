@@ -15,11 +15,13 @@ import { AppError } from "../errors/app-errors.js";
  */
 export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   // Thrown on purpose (e.g. NotFoundError): its status, code and message are meant for the client.
+  // Without details, the field is undefined and JSON leaves it out.
   if (err instanceof AppError) {
     res.status(err.status).json({
       error: {
         code: err.code,
         message: err.message,
+        details: err.details,
       },
     });
     return;

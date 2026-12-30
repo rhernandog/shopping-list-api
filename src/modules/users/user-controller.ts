@@ -1,11 +1,6 @@
 import { type Request, type Response } from "express";
+import type { CreateUserBody } from "./user-schemas.js";
 import { registerUser } from "./user-service.js";
-
-/** The JSON body of `POST /users`. */
-interface CreateUserBody {
-  email: string;
-  password: string;
-}
 
 /**
  * Registers a new user.

@@ -48,4 +48,50 @@ describe("POST /users", () => {
 
     expect(response.body).toMatchObject({ email: "ana@mail.com" });
   });
+
+  it("responds with 409 when the email is already registered", async () => {
+    await request(app).post("/users").send({
+      email: "ana@mail.com",
+      password,
+    });
+
+    // The same email with different capitals is still the same account.
+    const response = await request(app).post("/users").send({
+      email: "Ana@Mail.com",
+      password,
+    });
+
+    expect(response.status).toBe(409);
+    expect(response.body).toEqual({
+      error: {
+        code: "CONFLICT",
+        message: "Email already in use",
+      },
+    });
+  });
+
+  it("responds with 422 and one message per invalid field", async () => {
+    const response = await request(app).post("/users").send({
+      email: "ana",
+      password: "short",
+    });
+
+    expect(response.status).toBe(422);
+    expect(response.body).toEqual({
+      error: {
+        code: "VALIDATION_ERROR",
+        message: "Invalid request data",
+        details: [
+          {
+            field: "email",
+            message: "Enter a valid email address",
+          },
+          {
+            field: "password",
+            message: "Password must be at least 8 characters",
+          },
+        ],
+      },
+    });
+  });
 });
