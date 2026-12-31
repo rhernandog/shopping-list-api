@@ -10,16 +10,29 @@ import { AppError } from "../errors/app-errors.js";
  *
  * @param err - Whatever was thrown. `unknown`, because JavaScript can throw anything.
  * @param req - Unused.
- * @param res - Sends the `AppError`'s status, or `500`, with the error JSON.
+ * @param res - Sends the `AppError`'s status, `400` for malformed JSON, or `500`, with the error JSON.
  * @param _next - Unused, but required so Express sees 4 parameters.
  */
 export function errorHandler(err: unknown, req: Request, res: Response, _next: NextFunction): void {
   // Thrown on purpose (e.g. NotFoundError): its status, code and message are meant for the client.
+  // Without details, the field is undefined and JSON leaves it out.
   if (err instanceof AppError) {
     res.status(err.status).json({
       error: {
         code: err.code,
         message: err.message,
+        details: err.details,
+      },
+    });
+    return;
+  }
+
+  // Thrown by express.json() when it can't read the body. It's the client's mistake, not ours.
+  if (err instanceof SyntaxError && "type" in err && err.type === "entity.parse.failed") {
+    res.status(400).json({
+      error: {
+        code: "BAD_REQUEST",
+        message: "The request body isn't valid JSON",
       },
     });
     return;
